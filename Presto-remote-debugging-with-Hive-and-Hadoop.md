@@ -209,19 +209,23 @@ If you get an error, remove the directory metastore_db and run initialization fr
 #### 2.	Hadoop
 #### 3.	Hive
 
-o	Installation
-Download Presto from https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.247/presto-server-0.247.tar.gz
-Or for debugging purpose, copy your own build from <Presto source code root>/presto-server/target/presto-server-0.249-SNAPSHOT.tar.gz
+## Installation
+Download Presto from https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.247/presto-server-0.247.tar.gz **Or for debugging purpose, copy your own build from &lt;Presto source code root&gt;/presto-server/target/presto-server-0.249-SNAPSHOT.tar.gz**
 
-tar -xzvf <Presto .gz file>
+`tar -xzvf <Presto .gz file>`
 
-o	Configuration
-1.	<Presto Installation root>/etc/node.properties, add the following lines. Please make sure the directory /home/<username>/data exists in your system.
+## Configuration
+#### 1.	&lt;Presto Installation root&gt;/etc/node.properties, add the following lines. Please make sure the directory /home/&lt;username&gt;/data exists in your system.
+
+```
 node.environment=production
 node.id=ffffffff-ffff-ffff-ffff-ffffffffffff
 node.data-dir=/home/<username>/data
+```
 
-2.	<Presto Installation root>/etc/jvm.config
+#### 2.	<Presto Installation root>/etc/jvm.config
+
+```
 -server
 -Xmx16G
 -XX:+UseG1GC
@@ -230,8 +234,11 @@ node.data-dir=/home/<username>/data
 -XX:+ExplicitGCInvokesConcurrent
 -XX:+HeapDumpOnOutOfMemoryError
 -XX:+ExitOnOutOfMemoryError
+```
 
-3.	<Presto Installation root>/etc/config.properties
+#### 3.	<Presto Installation root>/etc/config.properties
+
+```
 coordinator=true
 node-scheduler.include-coordinator=true
 http-server.http.port=8080
@@ -240,32 +247,42 @@ query.max-memory-per-node=1GB
 query.max-total-memory-per-node=2GB
 discovery-server.enabled=true
 discovery.uri=http://localhost:8080
+```
 
-4.	<Presto Installation root>/etc/log.properties
-com.facebook.presto=INFO
+#### 4.	<Presto Installation root>/etc/log.properties
 
-5.	<Presto Installation root>/etc/catalog/hive.properties
+`com.facebook.presto=INFO`
+
+#### 5.	<Presto Installation root>/etc/catalog/hive.properties
+
+```
 onnector.name=hive-hadoop2
 hive.metastore.uri=thrift://localhost:9083
+```
 
-o	Run and Stop
-1.	Start Hadoop if haven’t. From <Hadoop installation root>,
-$ sbin/start-dfs.sh
-$ sbin/start-yarn.sh
+## Run and Stop
+#### 1.	Start Hadoop if haven’t. From &lt;Hadoop installation root&gt;,
 
-2.	Start hcatalog on default port 9803, from <Hive installation root>,
-$ hcatalog/sbin/hcat_server.sh start
+`$ sbin/start-dfs.sh`
+`$ sbin/start-yarn.sh`
 
-3.	Start and stop Presto
-$ bin/launcher start
-$ bin/launcher stop
+#### 2.	Start hcatalog on default port 9803, from &lt;Hive installation root&gt;,
 
-•	Remote Debug Presto
-o	Build Presto artifacts
-Follow the instructions at https://github.com/prestodb/presto to build Presto from source code.
+`$ hcatalog/sbin/hcat_server.sh start`
 
-o	Follow Presto to install your build.
-o	Config JVM
+#### 3.	Start and stop Presto
+
+`$ bin/launcher start`
+`$ bin/launcher stop`
+
+# Remote Debug Presto
+## Build Presto artifacts
+#### Follow the instructions at https://github.com/prestodb/presto to build Presto from source code.
+
+## Install your build.
+Follow **Presto Setup** section to install your build.
+
+## Config JVM
 Append the next line to <Presto installation root>/etc/jvm.config:
 agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005
 
