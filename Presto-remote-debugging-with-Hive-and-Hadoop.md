@@ -15,39 +15,44 @@ To get a Hadoop distribution, download a recent stable release from one of the A
 `$ tar -xvzf hadoop-x.y.z.tar.gz`
 
 ## Configuration
-1.	Add JAVA_HOME and HADOOP_HOME to file /home/<username>/.bashrc, they should point to your installation root directories.
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
-export HADOOP_HOME=/home/<username>/hadoop-x.y.z
+#### 1.	Add JAVA_HOME and HADOOP_HOME to file /home/<username>/.bashrc, they should point to your installation root directories.
+`export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64`
 
-run dot command
-$ . ~/.bashrc
+`export HADOOP_HOME=/home/<username>/hadoop-x.y.z`
 
-2.	$HADOOP_HOME}/etc/haddop/core-site.xml, inside <configuration> tag add the following properties. Make sure to replace “/home/<username>/hadoop-3.3.0” with your own directories. By default, Hadoop uses /tmp as hadoop.tmp.dir, which is cleaned when Linux is rebooted and causes Hadoop fail to start.
-    <property>
-        <name>fs.defaultFS</name>
-        <value>hdfs://localhost:9000</value>
-    </property>
-    <property>
-        <name>hadoop.tmp.dir</name>
-        <value>/home/<username>/hadoop-3.3.0/tmp/hadoop-${user.name}</value>
-        <description>A base for other temporary directories.</description>
-    </property>
+And run dot command
 
-3.	$HADOOP_HOME}/etc/haddop/hdfs-site.xml, inside <configuration> tag, add
-    <property>
-        <name>dfs.replication</name>
-        <value>1</value>
-    </property>
+`$ . ~/.bashrc`
 
-4.	$HADOOP_HOME}/etc/haddop/mapred-site.xml, add properties to <configuration>
-    <property>
-        <name>mapreduce.framework.name</name>
-        <value>yarn</value>
-    </property>
-    <property>
-        <name>mapreduce.application.classpath</name>
-<value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*:$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value>
-    </property>
+#### 2.	$HADOOP_HOME}/etc/haddop/core-site.xml, inside <configuration> tag add the following properties. Make sure to replace “/home/<username>/hadoop-3.3.0” with your own directories. By default, Hadoop uses /tmp as hadoop.tmp.dir, which is cleaned when Linux is rebooted and causes Hadoop fail to start.
+
+`    <property>`
+        `<name>fs.defaultFS</name>`
+        `<value>hdfs://localhost:9000</value>`
+    `</property>`
+    `<property>`
+        `<name>hadoop.tmp.dir</name>`
+        `<value>/home/<username>/hadoop-3.3.0/tmp/hadoop-${user.name}</value>`
+        `<description>A base for other temporary directories.</description>`
+    `</property>`
+
+#### 3.	$HADOOP_HOME}/etc/haddop/hdfs-site.xml, inside <configuration> tag, add
+
+`    <property>`
+        `<name>dfs.replication</name>`
+        `<value>1</value>`
+    `</property>`
+
+#### 4.	$HADOOP_HOME}/etc/haddop/mapred-site.xml, add properties to <configuration>
+
+`    <property>`
+        `<name>mapreduce.framework.name</name>`
+        `<value>yarn</value>`
+    `</property>`
+    `<property>`
+        `<name>mapreduce.application.classpath</name>`
+`<value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*:$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value>`
+    `</property>`
 
 5.	$HADOOP_HOME}/etc/haddop/yarn-site.xml:
     <property>
