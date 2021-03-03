@@ -54,67 +54,85 @@ And run dot command
 `<value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*:$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value>`
     `</property>`
 
-5.	$HADOOP_HOME}/etc/haddop/yarn-site.xml:
-    <property>
-        <name>yarn.nodemanager.aux-services</name>
-        <value>mapreduce_shuffle</value>
-    </property>
-    <property>
-        <name>yarn.nodemanager.env-whitelist</name>
-        <value>JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME</value>
-    </property>
+#### 5.	$HADOOP_HOME}/etc/haddop/yarn-site.xml
 
-6.	Make sure ssh is working
-$ ssh localhost
+`    <property>`
+        `<name>yarn.nodemanager.aux-services</name>`
+        `<value>mapreduce_shuffle</value>`
+    `</property>`
+    `<property>`
+        `<name>yarn.nodemanager.env-whitelist</name>`
+        `<value>JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME</value>`
+    `</property>`
+
+#### 6.	Make sure ssh is working
+
+`$ ssh localhost`
+
 If you cannot ssh to localhost without a passphrase, execute the following commands:
-$ ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
-$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
-$ chmod 0600 ~/.ssh/authorized_keys
 
-7.	In the installation root directory, format HDFS:
-$ bin/hdfs namenode -format
+`$ ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa`
+`$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys`
+`$ chmod 0600 ~/.ssh/authorized_keys`
 
-8.	Start NameNode daemon and DataNode daemon:
-$ sbin/start-dfs.sh
+#### 7.	In the installation root directory, format HDFS:
 
-9.	Browse the web interface for the NameNode; by default it is available at:
-http://localhost:9870/
+`$ bin/hdfs namenode -format`
 
-10.	Make the HDFS directories required to execute MapReduce jobs:
-$ bin/hdfs dfs -mkdir /user
-$ bin/hdfs dfs -mkdir /user/<username>
+#### 8.	Start NameNode daemon and DataNode daemon:
 
-11.	Copy the input files into the distributed filesystem:
-$ bin/hdfs dfs -mkdir input
-$ bin/hdfs dfs -put etc/hadoop/*.xml input
+`$ sbin/start-dfs.sh`
 
-12.	Run some of the examples provided:
-$ bin/hadoop jar share/hadoop/mapreduce/hadoop-mapreduce-examples-3.2.2.jar grep input output 'dfs[a-z.]+'
+#### 9.	Browse the web interface for the NameNode; by default it is available at:
 
-13.	Examine the output files: Copy the output files from the distributed filesystem to the local filesystem and examine them:
-$ bin/hdfs dfs -get output output
-$ cat output/*
+`http://localhost:9870/`
 
-14.	When you’re done, stop the daemons with:
-$ sbin/stop-dfs.sh
+#### 10.	Make the HDFS directories required to execute MapReduce jobs:
 
-15.	Start ResourceManager daemon and NodeManager daemon:
-$ sbin/start-yarn.sh
+`$ bin/hdfs dfs -mkdir /user`
+`$ bin/hdfs dfs -mkdir /user/<username>`
 
-16.	Browse the web interface for the ResourceManager; by default it is available at:
-http://localhost:8088/
+#### 11.	Copy the input files into the distributed filesystem:
 
-17.	When you’re done, stop the daemons with:
-$ sbin/stop-yarn.sh
+`$ bin/hdfs dfs -mkdir input`
+`$ bin/hdfs dfs -put etc/hadoop/*.xml input`
 
-o	Run and Stop
-1.	Start and stop NameNode
-$ sbin/start-dfs.sh
-$ sbin/stop-dfs.sh
+#### 12.	Run some of the examples provided:
 
-2.	Start and stop Yarn
-$ sbin/start-yarn.sh
-$ sbin/stop-yarn.sh
+`$ bin/hadoop jar share/hadoop/mapreduce/hadoop-mapreduce-examples-3.2.2.jar grep input output 'dfs[a-z.]+'`
+
+#### 13.	Examine the output files: Copy the output files from the distributed filesystem to the local filesystem and examine them:
+
+`$ bin/hdfs dfs -get output output`
+`$ cat output/*`
+
+#### 14.	When you’re done, stop the daemons with:
+
+`$ sbin/stop-dfs.sh`
+
+#### 15.	Start ResourceManager daemon and NodeManager daemon:
+
+`$ sbin/start-yarn.sh`
+
+#### 16.	Browse the web interface for the ResourceManager; by default it is available at:
+
+`http://localhost:8088/`
+
+#### 17.	When you’re done, stop the daemons with:
+
+`$ sbin/stop-yarn.sh`
+
+## Run and Stop
+
+#### 1.	Start and stop NameNode
+
+`$ sbin/start-dfs.sh`
+`$ sbin/stop-dfs.sh`
+
+#### 2.	Start and stop Yarn
+
+`$ sbin/start-yarn.sh`
+`$ sbin/stop-yarn.sh`
 
 •	Hive
 o	Prerequisites
