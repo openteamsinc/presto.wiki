@@ -75,8 +75,8 @@ And run dot command<br/>
 
 If you cannot ssh to localhost without a passphrase, execute the following commands:
 
-`$ ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa`
-`$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys`
+`$ ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa`<br/>
+`$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys`<br/>
 `$ chmod 0600 ~/.ssh/authorized_keys`
 
 #### 7.	In the installation root directory, format HDFS:
@@ -93,12 +93,12 @@ If you cannot ssh to localhost without a passphrase, execute the following comma
 
 #### 10.	Make the HDFS directories required to execute MapReduce jobs:
 
-`$ bin/hdfs dfs -mkdir /user`
+`$ bin/hdfs dfs -mkdir /user`<br/>
 `$ bin/hdfs dfs -mkdir /user/<username>`
 
 #### 11.	Copy the input files into the distributed filesystem:
 
-`$ bin/hdfs dfs -mkdir input`
+`$ bin/hdfs dfs -mkdir input`<br/>
 `$ bin/hdfs dfs -put etc/hadoop/*.xml input`
 
 #### 12.	Run some of the examples provided:
@@ -107,7 +107,7 @@ If you cannot ssh to localhost without a passphrase, execute the following comma
 
 #### 13.	Examine the output files: Copy the output files from the distributed filesystem to the local filesystem and examine them:
 
-`$ bin/hdfs dfs -get output output`
+`$ bin/hdfs dfs -get output output`<br/>
 `$ cat output/*`
 
 #### 14.	When you’re done, stop the daemons with:
@@ -130,12 +130,12 @@ If you cannot ssh to localhost without a passphrase, execute the following comma
 
 #### 1.	Start and stop NameNode
 
-`$ sbin/start-dfs.sh`
+`$ sbin/start-dfs.sh`<br/>
 `$ sbin/stop-dfs.sh`
 
 #### 2.	Start and stop Yarn
 
-`$ sbin/start-yarn.sh`
+`$ sbin/start-yarn.sh`<br/>
 `$ sbin/stop-yarn.sh`
 
 # Hive Setup
@@ -160,7 +160,7 @@ Run dot command
 
 #### 2.	Make sure Hadoop and Hive use the same version of Guava
 
-`$ rm $HIVE_HOME/lib/guava-19.0.jar`
+`$ rm $HIVE_HOME/lib/guava-19.0.jar`<br/>
 `$ cp $HADOOP_HOME/share/Hadoop/hdfs/lib/guava-27.0-jre.jar $HIVE_HOME/lib/`
 
 #### 3.	Make sure you won’t get an error like “Relative path in absolute URI”. At the top of hive-site.xml, inside <configuration> tag, add
@@ -178,10 +178,10 @@ Run dot command
 
 #### 4.	Create Hadoop directories for HIVE
 
-`$ $HADOOP_HOME/bin/hadoop fs -mkdir /tmp`
-`$ $HADOOP_HOME/bin/hadoop fs -mkdir /user/hive`
-`$ $HADOOP_HOME/bin/hadoop fs -mkdir /user/hive/warehouse`
-`$ $HADOOP_HOME/bin/hadoop fs -chmod g+w /tmp`
+`$ $HADOOP_HOME/bin/hadoop fs -mkdir /tmp`<br/>
+`$ $HADOOP_HOME/bin/hadoop fs -mkdir /user/hive`<br/>
+`$ $HADOOP_HOME/bin/hadoop fs -mkdir /user/hive/warehouse`<br/>
+`$ $HADOOP_HOME/bin/hadoop fs -chmod g+w /tmp`<br/>
 `$ $HADOOP_HOME/bin/hadoop fs -chmod g+w /user/hive/warehouse`
 
 #### 5.	Initialization
@@ -200,7 +200,7 @@ If you get an error, remove the directory metastore_db and run initialization fr
 
 #### 8.	To run and stop the HCatalog server
 
-`$ $HIVE_HOME/hcatalog/sbin/hcat_server.sh start`
+`$ $HIVE_HOME/hcatalog/sbin/hcat_server.sh start`<br/>
 `$ $HIVE_HOME/hcatalog/sbin/hcat_server.sh stop`
 
 # Presto Setup
@@ -263,7 +263,7 @@ hive.metastore.uri=thrift://localhost:9083
 ## Run and Stop
 #### 1.	Start Hadoop if haven’t. From &lt;Hadoop installation root&gt;,
 
-`$ sbin/start-dfs.sh`
+`$ sbin/start-dfs.sh`<br/>
 `$ sbin/start-yarn.sh`
 
 #### 2.	Start hcatalog on default port 9803, from &lt;Hive installation root&gt;,
@@ -272,7 +272,7 @@ hive.metastore.uri=thrift://localhost:9083
 
 #### 3.	Start and stop Presto
 
-`$ bin/launcher start`
+`$ bin/launcher start`<br/>
 `$ bin/launcher stop`
 
 # Remote Debug Presto
