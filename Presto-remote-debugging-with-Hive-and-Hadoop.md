@@ -13,14 +13,14 @@ To get a Hadoop distribution, download a recent stable release from one of the A
 `$ tar -xvzf hadoop-x.y.z.tar.gz`
 
 ## Configuration
-#### 1.	Add JAVA_HOME and HADOOP_HOME to file /home/<username>/.bashrc, they should point to your installation root directories.
+#### 1.	Add JAVA_HOME and HADOOP_HOME to file /home/&lt;username&gt;/.bashrc, they should point to your installation root directories.
 `export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64`<br/>
-`export HADOOP_HOME=/home/<username>/hadoop-x.y.z`<br/>
+`export HADOOP_HOME=/home/&lt;username&gt;/hadoop-x.y.z`<br/>
 
 And run dot command<br/>
 `$ . ~/.bashrc`
 
-#### 2.	$HADOOP_HOME}/etc/haddop/core-site.xml, inside <configuration> tag add the following properties. Make sure to replace “/home/<username>/hadoop-3.3.0” with your own directories. By default, Hadoop uses /tmp as hadoop.tmp.dir, which is cleaned when Linux is rebooted and causes Hadoop fail to start.
+#### 2.	$HADOOP_HOME}/etc/haddop/core-site.xml, inside &lt;configuration&gt; tag add the following properties. **Make sure to replace “/home/&lt;username&gt;/hadoop-3.3.0” with your own directories**. By default, Hadoop uses /tmp as hadoop.tmp.dir, which is cleaned when Linux is rebooted and causes Hadoop fail to start.
 
 ```
     <property>
@@ -34,7 +34,7 @@ And run dot command<br/>
     </property>
 ```
 
-#### 3.	$HADOOP_HOME}/etc/haddop/hdfs-site.xml, inside <configuration> tag, add
+#### 3.	$HADOOP_HOME}/etc/haddop/hdfs-site.xml, inside &lt;configuration&gt; tag, add
 
 ```
     <property>
@@ -43,7 +43,7 @@ And run dot command<br/>
     </property>
 ```
 
-#### 4.	$HADOOP_HOME}/etc/haddop/mapred-site.xml, add properties to <configuration>
+#### 4.	$HADOOP_HOME}/etc/haddop/mapred-site.xml, add properties to &lt;configuration&gt;
 
 ```
     <property>
@@ -223,7 +223,7 @@ node.id=ffffffff-ffff-ffff-ffff-ffffffffffff
 node.data-dir=/home/<username>/data
 ```
 
-#### 2.	<Presto Installation root>/etc/jvm.config
+#### 2.	&lt;Presto Installation root&gt;/etc/jvm.config
 
 ```
 -server
@@ -236,7 +236,7 @@ node.data-dir=/home/<username>/data
 -XX:+ExitOnOutOfMemoryError
 ```
 
-#### 3.	<Presto Installation root>/etc/config.properties
+#### 3.	&lt;Presto Installation root&gt;/etc/config.properties
 
 ```
 coordinator=true
@@ -249,11 +249,11 @@ discovery-server.enabled=true
 discovery.uri=http://localhost:8080
 ```
 
-#### 4.	<Presto Installation root>/etc/log.properties
+#### 4.	&lt;Presto Installation root&gt;/etc/log.properties
 
 `com.facebook.presto=INFO`
 
-#### 5.	<Presto Installation root>/etc/catalog/hive.properties
+#### 5.	&lt;Presto Installation root&gt;/etc/catalog/hive.properties
 
 ```
 onnector.name=hive-hadoop2
