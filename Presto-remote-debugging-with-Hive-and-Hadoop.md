@@ -36,32 +36,38 @@ And run dot command<br/>
 
 #### 3.	$HADOOP_HOME}/etc/haddop/hdfs-site.xml, inside <configuration> tag, add
 
-`    <property>`
-        `<name>dfs.replication</name>`
-        `<value>1</value>`
-    `</property>`
+```
+    <property>
+        <name>dfs.replication</name>
+        <value>1</value>
+    </property>
+```
 
 #### 4.	$HADOOP_HOME}/etc/haddop/mapred-site.xml, add properties to <configuration>
 
-`    <property>`
-        `<name>mapreduce.framework.name</name>`
-        `<value>yarn</value>`
-    `</property>`
-    `<property>`
-        `<name>mapreduce.application.classpath</name>`
-`<value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*:$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value>`
-    `</property>`
+```
+    <property>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+    </property>
+    <property>
+        <name>mapreduce.application.classpath</name>
+        <value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*:$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value>
+    </property>
+```
 
 #### 5.	$HADOOP_HOME}/etc/haddop/yarn-site.xml
 
-`    <property>`
-        `<name>yarn.nodemanager.aux-services</name>`
-        `<value>mapreduce_shuffle</value>`
-    `</property>`
-    `<property>`
-        `<name>yarn.nodemanager.env-whitelist</name>`
-        `<value>JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME</value>`
-    `</property>`
+```
+    <property>
+        <name>yarn.nodemanager.aux-services</name>
+        <value>mapreduce_shuffle</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.env-whitelist</name>
+        <value>JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME</value>
+    </property>
+```
 
 #### 6.	Make sure ssh is working
 
@@ -132,29 +138,34 @@ If you cannot ssh to localhost without a passphrase, execute the following comma
 `$ sbin/start-yarn.sh`
 `$ sbin/stop-yarn.sh`
 
-•	Hive
-o	Prerequisites
-1.	Java 1.7+
-2.	Hadoop 2.0+
+# Hive Setup
+## Prerequisites
+#### 1.	Java 1.7+
+#### 2.	Hadoop 2.0+
 
-o	Download and installation
-https://hive.apache.org/downloads.html
-tar -xzvf hive-x.y.z.tar.gz
+## Download and installation
+#### Download it from https://hive.apache.org/downloads.html and untar it:
 
-o	Configuration
-1.	Add environment variables to .bashrc
-export HIVE_HOME=<Hive installation root>
-export PATH=$HIVE_HOME/bin:$PATH
+`tar -xzvf hive-x.y.z.tar.gz`
 
-run dot command
-$ . ~/.bashrc
+## Configuration
+#### 1.	Add environment variables to .bashrc
 
-2.	Make sure Hadoop and Hive use the same version of Guava
-$ rm $HIVE_HOME/lib/guava-19.0.jar
-$ cp $HADOOP_HOME/share/Hadoop/hdfs/lib/guava-27.0-jre.jar $HIVE_HOME/lib/
+`export HIVE_HOME=<Hive installation root>`
+`export PATH=$HIVE_HOME/bin:$PATH`
 
-3.	Make sure you won’t get an error like “Relative path in absolute URI”
-At the top of hive-site.xml, inside <configuration> tag, add
+Run dot command
+
+`$ . ~/.bashrc`
+
+#### 2.	Make sure Hadoop and Hive use the same version of Guava
+
+`$ rm $HIVE_HOME/lib/guava-19.0.jar`
+`$ cp $HADOOP_HOME/share/Hadoop/hdfs/lib/guava-27.0-jre.jar $HIVE_HOME/lib/`
+
+#### 3.	Make sure you won’t get an error like “Relative path in absolute URI”. At the top of hive-site.xml, inside <configuration> tag, add
+
+```
   <property>
     <name>system:java.io.tmpdir</name>
     <value>/tmp/hive/java</value>
@@ -163,32 +174,40 @@ At the top of hive-site.xml, inside <configuration> tag, add
     <name>system:user.name</name>
     <value>${user.name}</value>
   </property>
+```
 
-4.	Create Hadoop directories for HIVE
-$ $HADOOP_HOME/bin/hadoop fs -mkdir /tmp
-$ $HADOOP_HOME/bin/hadoop fs -mkdir /user/hive
-$ $HADOOP_HOME/bin/hadoop fs -mkdir /user/hive/warehouse
-$ $HADOOP_HOME/bin/hadoop fs -chmod g+w /tmp
-$ $HADOOP_HOME/bin/hadoop fs -chmod g+w /user/hive/warehouse
+#### 4.	Create Hadoop directories for HIVE
 
-5.	Initialization
-$ $HIVE_HOME/bin/schematool -dbType derby -initSchema
+`$ $HADOOP_HOME/bin/hadoop fs -mkdir /tmp`
+`$ $HADOOP_HOME/bin/hadoop fs -mkdir /user/hive`
+`$ $HADOOP_HOME/bin/hadoop fs -mkdir /user/hive/warehouse`
+`$ $HADOOP_HOME/bin/hadoop fs -chmod g+w /tmp`
+`$ $HADOOP_HOME/bin/hadoop fs -chmod g+w /user/hive/warehouse`
 
-6.	To use the Hive command line interface (CLI) from the shell:
-$ $HIVE_HOME/bin/hive
+#### 5.	Initialization
 
-7.	To start Beeline and HiveServer2 in the same process for testing purpose, for a similar user experience to HiveCLI:
-$ $HIVE_HOME/bin/beeline -u jdbc:hive2://
+`$ $HIVE_HOME/bin/schematool -dbType derby -initSchema`
 
-8.	To run and stop the HCatalog server
-$ $HIVE_HOME/hcatalog/sbin/hcat_server.sh start
-$ $HIVE_HOME/hcatalog/sbin/hcat_server.sh stop
+#### 6.	To use the Hive command line interface (CLI) from the shell:
 
-•	Presto
-o	Prerequisites
-1.	Java 1.8
-2.	Hadoop
-3.	Hive
+`$ $HIVE_HOME/bin/hive`
+
+If you get an error, remove the directory metastore_db and run initialization from previous step again.
+
+#### 7.	To start Beeline and HiveServer2 in the same process for testing purpose, for a similar user experience to HiveCLI:
+
+`$ $HIVE_HOME/bin/beeline -u jdbc:hive2://`
+
+#### 8.	To run and stop the HCatalog server
+
+`$ $HIVE_HOME/hcatalog/sbin/hcat_server.sh start`
+`$ $HIVE_HOME/hcatalog/sbin/hcat_server.sh stop`
+
+# Presto Setup
+## Prerequisites
+#### 1.	Java 1.8
+#### 2.	Hadoop
+#### 3.	Hive
 
 o	Installation
 Download Presto from https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.247/presto-server-0.247.tar.gz
