@@ -293,11 +293,11 @@ Follow **Presto Setup** section to install your build.
 #### 1.	From main menu, run -> Edit Configurations
 #### 2.	In the Run/Debug Configuration dialog, click Icons general add on the toolbar or press Alt+Insert. Select Remote JVM debug from the list.
 #### 3.	Config as following
-Name: &lt;Name like “`Remote Debug Presto`”&gt;
-Debugger Mode: `Attach to remote JVM`
-Host: `localhost`
-Port: `5005`
-Command line arguments for remote JVM: `-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005`
+Name: &lt;Name like “`Remote Debug Presto`”&gt;<br/>
+Debugger Mode: `Attach to remote JVM`<br/>
+Host: `localhost`<br/>
+Port: `5005`<br/>
+Command line arguments for remote JVM: `-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005`<br/>
 Use module classpath: `presto-main`
 
 Press `OK `to save your configuration.
