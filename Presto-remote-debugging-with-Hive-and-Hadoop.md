@@ -283,28 +283,30 @@ hive.metastore.uri=thrift://localhost:9083
 Follow **Presto Setup** section to install your build.
 
 ## Config JVM
-Append the next line to <Presto installation root>/etc/jvm.config:
-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005
+#### Append the next line to &lt;Presto installation root&gt;/etc/jvm.config:
 
-o	Download and install IntelliJ.
-o	Follow https://github.com/prestodb/presto to start IntelliJ.
-o	Config IntelliJ
-1.	From main menu, run -> Edit Configurations
-2.	In the Run/Debug Configuration dialog, click Icons general add on the toolbar or press Alt+Insert. Select Remote JVM debug from the list.
-3.	Config as following
-Name: <Name like “Remote Debug Presto”>
-Debugger Mode: Attach to remote JVM
-Host: localhost
-Port: 5005
-Command line arguments for remote JVM: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005
-Use module classpath: presto-main
+`agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005`
 
-Press OK to save your configuration.
-o	Start Presto
-Start Presto, it will wait for IntelliJ to attach process.
+## Download and install [IntelliJ](https://www.jetbrains.com/idea/)
+## Follow [PrestoDB](https://github.com/prestodb/presto) to start IntelliJ
+## Config IntelliJ
+#### 1.	From main menu, run -> Edit Configurations
+#### 2.	In the Run/Debug Configuration dialog, click Icons general add on the toolbar or press Alt+Insert. Select Remote JVM debug from the list.
+#### 3.	Config as following
+Name: &lt;Name like “`Remote Debug Presto`”&gt;
+Debugger Mode: `Attach to remote JVM`
+Host: `localhost`
+Port: `5005`
+Command line arguments for remote JVM: `-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005`
+Use module classpath: `presto-main`
 
-o	Attach to Process
-1.	Set a break point in PrestoServer.java, method run().
-2.	From main menu, run -> Attach to Process
-3.	Select the process in the list that has port 5005.
-4.	The execution will hit the break point.
+Press `OK `to save your configuration.
+
+## Start Presto
+Please see **Presto Setup** section to start Presto. Once started, it will wait for IntelliJ to attach process.
+
+## Attach to Process
+#### 1.	Set a break point in PrestoServer.java, method run().
+#### 2.	From main menu, run -> Attach to Process
+#### 3.	Select the process in the list that has port number 5005.
+#### 4.	The execution will hit the break point and you can start debug Presto!
