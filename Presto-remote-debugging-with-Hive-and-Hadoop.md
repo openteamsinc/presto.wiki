@@ -15,7 +15,7 @@ To get a Hadoop distribution, download a recent stable release from one of the A
 ## Configuration
 #### 1.	Add JAVA_HOME and HADOOP_HOME to file /home/&lt;username&gt;/.bashrc, they should point to your installation root directories.
 `export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64`<br/>
-`export HADOOP_HOME=/home/&lt;username&gt;/hadoop-x.y.z`<br/>
+`export HADOOP_HOME=/home/<username>/hadoop-x.y.z`<br/>
 
 And run dot command<br/>
 `$ . ~/.bashrc`
