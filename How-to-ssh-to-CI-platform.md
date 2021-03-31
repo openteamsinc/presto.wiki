@@ -1,3 +1,4 @@
+GitHub Actions do not support debugging with ssh. There is a [workaround](https://dev.to/retyui/how-debugging-github-actions-with-ssh-273n?a=github_community). The idea is to run a script which starts ngrok proxy at port 22 and let us to connect to CI platform.
 ## Modify .github/workflows/ci.yml
 * Add two steps after the test step you want to debug
 
