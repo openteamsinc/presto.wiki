@@ -8,11 +8,22 @@
           # After sign up on the https://ngrok.com/
           # You can find this token here: https://dashboard.ngrok.com/get-started/setup
           # To set secrets, follow https://docs.github.com/en/actions/reference/encrypted-secrets
+          # secrets.NGROK_TOKEN is set in CI as a secret.
           NGROK_TOKEN: ${{ secrets.NGROK_TOKEN }}
 
-          # This password you will use when authorizing via SSH
+          # This password you will use when authorizing via SSH. Any password can be set here
+          # USER_PASS: myPass123
+          # or use the one set as secret if you know it.
           USER_PASS: ${{ secrets.USER_PASS }}
 
       - name: Don't kill instace
         if: ${{ failure() }}
         run: sleep 1h # Prevent to killing instance after failure
+
+## Submit a pull request
+If the test you are debugging fails, check the step "Start SSH via Ngrok" and copy the command in the line
+
+`To connect: ssh runner@...`
+
+## Run ssh
+Run the command in your term and you are connected to the CI platform. You can run tests step by step, check logs etc.
