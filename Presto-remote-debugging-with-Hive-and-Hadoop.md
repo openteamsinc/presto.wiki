@@ -5,7 +5,7 @@
 #### ssh must be installed and sshd must be running
 `$ sudo apt-get install ssh`<br/>
 `$ sudo apt-get install pdsh`<br/>
-`$ sudo echo “ssh” > /etc/pdsh/rcmd_default`
+`$ sudo echo "ssh" > /etc/pdsh/rcmd_default`
 
 ## Download and installation
 To get a Hadoop distribution, download a recent stable release from one of the Apache Download Mirrors.
