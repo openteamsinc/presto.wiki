@@ -256,7 +256,7 @@ discovery.uri=http://localhost:8080
 #### 5.	&lt;Presto Installation root&gt;/etc/catalog/hive.properties
 
 ```
-onnector.name=hive-hadoop2
+connector.name=hive-hadoop2
 hive.metastore.uri=thrift://localhost:9083
 ```
 
