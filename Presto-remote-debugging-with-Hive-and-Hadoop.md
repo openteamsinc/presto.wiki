@@ -163,7 +163,8 @@ Run dot command
 `$ rm $HIVE_HOME/lib/guava-19.0.jar`<br/>
 `$ cp $HADOOP_HOME/share/Hadoop/hdfs/lib/guava-27.0-jre.jar $HIVE_HOME/lib/`
 
-#### 3.	Make sure you won’t get an error like “Relative path in absolute URI”. At the top of conf/hive-site.xml, inside <configuration> tag, add
+#### 3.	Make sure you won’t get an error like “Relative path in absolute URI”. At the top of conf/hive-site.xml, inside &lt;configuration&gt; tag, add
+`$ cp hive-default.xml.template hive-site.xml`<br/>
 
 ```
   <property>
