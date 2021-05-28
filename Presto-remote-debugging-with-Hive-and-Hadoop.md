@@ -211,7 +211,7 @@ If you get an error, remove the directory metastore_db and run initialization fr
 #### 3.	Hive
 
 ## Installation
-Download Presto from https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.247/presto-server-0.247.tar.gz **Or for debugging purpose, copy your own build from &lt;Presto source code root&gt;/presto-server/target/presto-server-0.249-SNAPSHOT.tar.gz**
+Download Presto from https://prestodb.io/download.html **Or for debugging purpose, copy your own build from &lt;Presto source code root&gt;/presto-server/target/presto-server-0.xyz-SNAPSHOT.tar.gz**
 
 `tar -xzvf <Presto .gz file>`
 
