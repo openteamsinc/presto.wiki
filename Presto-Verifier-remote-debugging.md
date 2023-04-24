@@ -18,4 +18,33 @@ discovery.uri=http://localhost:8081
 ```
 
 ## Config Verifier
-Following [Verifier doc](https://prestodb.io/docs/current/admin/verifier.html) to create MySql tables
+* Follow [Verifier doc](https://prestodb.io/docs/current/admin/verifier.html) to set up Verifier.
+* Compile presto source code and copy the verifier jar file
+```
+  cp <path to Presto root directory>/presto-verifier/target/presto-verifier-0.281-SNAPSHOT-executable.jar verifier.jar
+```
+* To save snapshots, add to config.properties
+```
+running-mode=query-bank
+save-snapshot=true
+```
+Comment out ```#save-snapshot=true``` to run Verifier in ```query-bank``` mode.
+* Insert queries into verifier_queries
+For example,
+```
+INSERT INTO verifier_queries(suite, name, control_catalog, control_schema, control_query, control_username,
+    test_catalog, test_schema, test_query, test_username)
+VALUES('suite', 'test1', 'hive', 'verifier_database', 'select * from control_table', 'APP',
+    'hive', 'verifier_database', 'select * from test_table', 'APP');
+```
+
+## Run Verifier
+* Run Verifier without debugging
+```
+java -Xmx2G -jar verifier.jar verify config.properties
+```
+* Run Verifier with debugging
+```
+java -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005 -Xmx1G -jar verifier.jar verify config.properties
+```
+And attach to IntelliJ by, Run->Attach Process
