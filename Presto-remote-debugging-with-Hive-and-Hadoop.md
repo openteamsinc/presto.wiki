@@ -8,7 +8,7 @@
 `$ sudo echo "ssh" > /etc/pdsh/rcmd_default`
 
 ## Download and installation
-To get a Hadoop distribution, download a recent stable release from one of the Apache Download Mirrors.
+To get a Hadoop distribution, download a recent [stable release](https://hadoop.apache.org/releases.html) from one of the Apache Download Mirrors.
 
 `$ tar -xvzf hadoop-x.y.z.tar.gz`
 
