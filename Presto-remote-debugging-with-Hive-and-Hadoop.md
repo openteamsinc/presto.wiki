@@ -87,6 +87,8 @@ If you cannot ssh to localhost without a passphrase, execute the following comma
 
 `$ sbin/start-dfs.sh`
 
+If you see "JAVA_HOME not set" error, set it in etc/hadoop/hadoop-env.sh.
+
 #### 9.	Browse the web interface for the NameNode; by default it is available at:
 
 `http://localhost:9870/`
